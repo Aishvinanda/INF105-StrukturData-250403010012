@@ -1,9 +1,15 @@
+# INF105-StrukturData-250403010012
 
-NAMA : AISH REGINA VINANDA
-NIM  : 250403010012
-KELAS : A
+## Identitas Mahasiswa
 
+- Nama:AISH REGINA VINANDA
+- NIM:250403010012
+- Kelas:A
 
+## Screenshot Hasil Praktikum
+
+### Hasil Eksekusi Program
+![Screenshot Program](hasil_eksekusi.png.png)
 
 jawaban soal analisis 1
 inorder_traversal() selalu mengurutkan data dari kecil ke besar karena cara bacanya kiri dulu, lalu tengah, lalu kanan, 
