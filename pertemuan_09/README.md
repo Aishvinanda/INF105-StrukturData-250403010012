@@ -1,12 +1,15 @@
+# INF105-StrukturData-250403010012
 
-LAPORAN Praktikum 09 STRUKTUR DATA (INf105)
+## Identitas Mahasiswa
 
-NAMA : Aish Regina Vinanda
-NIM : 250403010012
-Kelas : A
+- Nama:AISH REGINA VINANDA
+- NIM:250403010012
+- Kelas:A
 
+## Screenshot Hasil Praktikum
 
-Hasil eksekusi program dan unitest
+### Hasil Eksekusi Program
+![Screenshot Program](hasil_eksekusi.png)
 
 
 JAWABAN ANALISIS 1
