@@ -9,7 +9,7 @@
 ## Screenshot Hasil Praktikum
 
 ### Hasil Eksekusi Program
-![Screenshot Program](hasil_eksekusi.png)
+![Screenshot Program](hasil_eksekusi.png.png)
 
 
 JAWABAN ANALISIS 1
