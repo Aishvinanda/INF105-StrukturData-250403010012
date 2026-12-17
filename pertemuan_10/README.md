@@ -1,3 +1,7 @@
+
+NAMA : AISH REGINA VINANDA
+NIM  : 250403010012
+KELAS : A
 jawaban soal analisis 1
 inorder_traversal() selalu mengurutkan data dari kecil ke besar karena cara bacanya kiri dulu, lalu tengah, lalu kanan, 
 dan aturannya selalu menjaga angka kecil di kiri serta angka besar di kanan. 
