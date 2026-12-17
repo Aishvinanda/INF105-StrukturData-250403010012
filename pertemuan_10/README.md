@@ -9,7 +9,7 @@
 ## Screenshot Hasil Praktikum
 
 ### Hasil Eksekusi Program
-![Screenshot Program](hasil_eksekusi.png.png)
+![Screenshot Program](hasil_eksekusI.png.png)
 
 jawaban soal analisis 1
 inorder_traversal() selalu mengurutkan data dari kecil ke besar karena cara bacanya kiri dulu, lalu tengah, lalu kanan, 
