@@ -171,6 +171,12 @@ class TaskPriorityQueue:
         priority, _, task_name = self._heap.extract_min()
         return (priority, task_name)
 
+    def peek_next_patient(self):
+        if self.is_empty():
+            raise IndexError("Antrean pasien kosong!")
+        priority, _, patient_name = self._heap.peek()
+        return (priority, patient_name)
+
 
 if __name__ == "__main__":
     # --- Tugas 1: Simulasi MinHeap ---
@@ -183,12 +189,6 @@ if __name__ == "__main__":
     print("extract_min() ke-1:", min_heap.extract_min())
     print("extract_min() ke-2:", min_heap.extract_min())
     print("Isi _heap setelah 2x extract_min:", min_heap._heap)
-
-    # --- Tugas 2: Simulasi Heap Sort ---
-    sample = [38, 27, 43, 3, 9, 82, 10]
-    print("\n=== Tugas 2: Heap Sort ===")
-    print("Input:", sample)
-    print("Hasil ascending:", heap_sort_ascending(sample))
 
     # --- Tugas 3: Simulasi CPU Task Scheduling ---
     pq = TaskPriorityQueue()
@@ -208,3 +208,39 @@ if __name__ == "__main__":
         prio, nama = pq.get_highest_priority_task()
         print(f"{urutan}. Prioritas {prio} - {nama}")
         urutan += 1
+
+    print("\npengujian sistem KASUS (RS KANJURUHAN MEDIKA)")
+    igd_pq = TaskPriorityQueue()
+
+    # 1. Uji saat antrean masih kosong
+    print("=== Uji Antrean Kosong ===")
+    try:
+        igd_pq.peek_next_patient()
+    except IndexError as e:
+        print("Berhasil tangkap error:", e)
+
+    # 2. Masukkan 6 pasien IGD
+    pasien = [
+        (3, "Andi - Demam Tinggi"),
+        (5, "Budi - Flu Ringan"),
+        (1, "Citra - Serangan Jantung"),
+        (2, "Deni - Patah Tulang"),
+        (4, "Eka - Luka Ringan"),
+        (1, "Fajar - Sesak Napas Berat"),
+    ]
+    for prioritas, nama in pasien:
+        igd_pq.insert_task(prioritas, nama)
+
+    # 3. Uji peek_next_patient() (tidak menghapus antrean)
+    print("\n=== Uji peek_next_patient() ===")
+    print("Intip ke-1:", igd_pq.peek_next_patient())
+    print("Intip ke-2 (harus sama):", igd_pq.peek_next_patient())
+
+    # 4. Simulasi urutan pasien yang dilayani
+    print("\n=== Urutan Pasien Dilayani ===")
+    no = 1
+    while not igd_pq.is_empty():
+        next_prio, next_nama = igd_pq.peek_next_patient()
+        prio, nama = igd_pq.get_highest_priority_task()
+        print(f"{no}. {nama} (Prioritas {prio}) | cek peek: {next_nama}")
+        no += 1

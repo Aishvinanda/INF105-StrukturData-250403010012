@@ -70,4 +70,81 @@ Variabel self._counter digunakan untuk mencatat urutan masuk setiap tugas ke dal
 Contohnya, jika Interrupt Keyboard dan Handle Memory Fault memiliki prioritas 1, maka tugas yang dimasukkan lebih awal akan dikerjakan terlebih dahulu. Dengan demikian, self._counter menjaga urutan FIFO (First In, First Out) agar pengerjaan tugas tetap sesuai urutan masuknya.
 
 
+### JAWABAN STUDI KASUS (RS KANJURUHAN MEDIKA)
+### 1: Unplugged Heap Tracing (Min-Heap 0-Based)
 
+1. memasukkan pasien 1-5 Heapify up
+antrean ini pakai tuple (priority, counter, nama) di Min-Heap: angka prioritas paling kecil dipanggil duluan, dan kalau sama, yang datang lebih awal (counter kecil) yang menang.
+
+Data pasien:
+A: (3, 0, "Andi - Demam Tinggi")
+B: (5, 1, "Budi - Flu Ringan")
+C: (1, 2, "Citra - Serangan Jantung")
+D: (2, 3, "Deni - Patah Tulang")
+E: (4, 4, "Eka - Luka Ringan")
+F: (1, 5, "Fajar - Sesak Napas Berat")
+
+
+2. Memasukkan Pasien 6 (Fajar)
+
+Fajar memiliki prioritas 1, sama seperti Citra. Namun, Citra datang lebih dahulu sehingga posisinya tetap berada di atas Fajar.
+
+Isi Array setelah Fajar masuk:
+[Citra (1), Deni (2), Andi (3), Budi (5), Eka (4), Fajar (1)]
+
+3. Melakukan 2 Kali Extract Min
+
+Extract Min Pertama
+
+Pasien yang dilayani pertama adalah Citra (1), karena memiliki prioritas tertinggi dan datang lebih dahulu.
+
+Langkah:
+
+-Citra dikeluarkan dari Heap.
+-Elemen terakhir, yaitu Fajar, dipindahkan ke indeks 0.
+-Dilakukan Heapify Down.
+
+Isi Array setelah Heapify Down:
+[Deni (2), Fajar (1), Andi (3), Budi (5), Eka (4)]
+
+Extract Min Kedua
+
+Pasien yang dilayani kedua adalah Fajar (1).
+
+Langkah:
+-Fajar dikeluarkan dari Heap.
+-Elemen terakhir, yaitu Eka, dipindahkan ke indeks 0.
+-Dilakukan Heapify Down dengan menukar Eka dan Deni.
+
+Isi Array setelah Heapify Down
+[Deni (2), Eka (4), Andi (3), Budi (5)]
+
+### Tahap 2: Diskusi & Audit Bug Logika
+1. Menghitung Parent, Left Child, dan Right Child
+
+Rumus idx 0-based kalau i = 4:
+-Parent: (4 - 1) // 2 = 1
+-Left child: 2 * 4 + 1 = 9
+-Right child: 2 * 4 + 2 = 10
+
+Jadi, posisi Fajar adalah:
+- Parent berada di indeks 1.
+- Left Child berada di indeks 9.
+- Right Child berada di indeks 10.
+
+2. Alasan Memindahkan Elemen Terakhir ke Indeks 0 Saat Extract Min
+Saat extract_min() dipanggil, elemen paling atas (indeks 0) dihapus karena memiliki prioritas tertinggi. Kemudian, elemen paling akhir dipindahkan ke indeks 0 agar susunan Complete Binary Tree tetap terjaga.
+
+Setelah itu, dilakukan proses Sift-Down untuk mengembalikan aturan Min-Heap. Cara ini lebih efisien karena tidak perlu menggeser semua elemen ke kiri satu per satu, sehingga proses penghapusan menjadi lebih cepat.
+
+### Tahap 3: Hasil Simulasi dan Presentasi
+
+Berdasarkan hasil simulasi, urutan pasien yang dilayani adalah:
+Citra - Serangan Jantung (Prioritas 1)
+Fajar - Sesak Napas Berat (Prioritas 1)
+Deni - Patah Tulang (Prioritas 2)
+Andi - Demam Tinggi (Prioritas 3)
+Eka - Luka Ringan (Prioritas 4)
+Budi - Flu Ringan (Prioritas 5)
+
+Urutan tersebut menunjukkan bahwa pasien dengan kondisi lebih kritis akan dilayani lebih dahulu. Jika prioritasnya sama, pasien yang datang lebih awal akan dilayani terlebih dahulu.
